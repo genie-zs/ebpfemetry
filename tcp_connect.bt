@@ -1,0 +1,16 @@
+kprobe:tcp_connect
+{
+    $s = (struct sock *)arg0;
+    
+    // Get the file type
+    $daddr = $s->__sk_common.skc_daddr;
+    $dport = $s->__sk_common.skc_dport;
+
+    // Convert port from network byte order
+    $port = (($dport >> 8) & 0xff) | (($dport << 8) & 0xff00);
+
+    printf("tcp connection via %d %s to %s:%d\n", pid, comm, ntop($daddr), $port);
+
+    // Uncomment to see kernel stack trace
+    print(kstack);
+}

@@ -1,0 +1,12 @@
+kprobe:check_helper_call
+{
+    $instr = (struct bpf_insn *)arg1;
+    
+    // Get function ID
+    $func_id = $instr->imm;
+
+    printf("Helper function with id %d was loaded\n", $func_id);
+
+    // Uncomment to see kernel stack trace
+    // print(kstack);
+}
